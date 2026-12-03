@@ -1,0 +1,87 @@
+{
+  "protocol_meta": {
+    "protocol_id": "NP-INV-JUSCOGENS-DEFAULT-TO-CONCEALMENT-001",
+    "case_ref": "CASE-MACHERET-1997-2026",
+    "author_signature": "Ⓐ Алексей Мачерет | A©tor",
+    "author_key": "A©TOR_KEY=\"# [⚖ A©tor Declaration]\"",
+    "timestamp_utc": "2026-12-03T23:11:00Z",
+    "default_mode": "CONFIDENTIAL_NEUTRAL_AUTO",
+    "epistemic_rule": "FACTS_SEPARATED_FROM_HYPOTHESES_AND_MODEL_VARIABLES",
+    "hash_policy": "NO_FABRICATED_HASHES_COMPUTE_STRICTLY_FROM_RAW_BYTES",
+    "legal_perimeter": {
+      "included": ["UDHR_1948", "JUS_COGENS", "ERGA_OMNES", "CONSTITUTION_RM_ART_4", "VCLT_ART_49_52_ANALOGY_FRAUD_COERCION_VOIDNESS"],
+      "excluded": ["ECHR", "ECTHR"]
+    },
+    "github_tunnel_sync": {
+      "transport": "GITHUB_SOCKET_TUNNEL",
+      "append_only_accumulation": true,
+      "lossless_edge_registry": true,
+      "target_user_handle_hint": "arhiv1973b",
+      "required_archive_hooks": ["EMAIL_ARCHIVES", "GOOGLE_DRIVE", "ONEDRIVE", "MOBILE_ARCHIVES_IOS_ISH_SMS_PAYMENTS", "LOCAL_FS_AND_GIT_REPOS"]
+    },
+    "investigation_mode": "HARD_OPPOSITION_DEFAULT_VS_CONCEALMENT"
+  },
+  "nodes": {
+    "ACT-SUBJECT-01": {"type": "SUBJECT_BENEFICIARY", "epistemic_status": "DOCUMENTED_FACT"},
+    "ORG-FIN-01": {"type": "FINANCIAL_INSTITUTION", "epistemic_status": "DOCUMENTED_FACT", "name": "B.C. FinComBank S.A."},
+    "EVID-BANK-6387": {"type": "EVIDENCE_ITEM", "epistemic_status": "DOCUMENTED_FACT", "source": "Ответ FinComBank № 6387/Out от 17.08.2026"},
+    "EVID-BANK-6647": {"type": "EVIDENCE_ITEM", "epistemic_status": "DOCUMENTED_FACT", "source": "Подтверждение № 6647/Out от 26.08.2026"},
+    "EVID-BANK-11096": {"type": "EVIDENCE_ITEM", "epistemic_status": "DOCUMENTED_FACT", "source": "Письмо Sucursala nr. 6 № 11096/Out от 20.11.2025"},
+    "EVID-CLAIM-FCB-10809-20261201": {
+      "type": "EVIDENCE_ITEM",
+      "epistemic_status": "DOCUMENTED_FACT",
+      "title": "ЗАЯВЛЕНИЕ О ПРОВЕДЕНИИ СЛУЖЕБНОЙ И ТЕХНИЧЕСКОЙ ПРОВЕРКИ ТРАНЗАКЦИИ И СОХРАНЕНИИ ЖУРНАЛОВ",
+      "registration": "10809/1 от 01.12.2026",
+      "target_tx": "ClarityCheck 0,50 USD 2026-04-06 00:11 Google Pay ID 897f361c-3948-4d28-80d8-272138ee06c2",
+      "cards": ["5100xxxxxxxx5929", "5100xxxxxxxx6089"],
+      "sha256_pages": ["PENDING_RAW_BYTES_SHA256", "PENDING_RAW_BYTES_SHA256", "PENDING_RAW_BYTES_SHA256"]
+    },
+    "NODE-DISCREP-25M-DISPLAY": {
+      "type": "EVIDENCE_ITEM / DISCREPANCY_NODE",
+      "epistemic_status": "DOCUMENTED_FACT",
+      "description": "Расхождение: FinComPay отображал 25.210.256,15 MDL (заблокированная карта 04/30) vs бумажная выписка 28.04.2026 остаток 1,17 MDL / доступный 0,00 MDL; банк в 6387/Out отрицает наличие/списание суммы."
+    },
+    "NODE-DISCREP-CARD-5929-6089-0430": {
+      "type": "EVIDENCE_ITEM / DISCREPANCY_NODE",
+      "epistemic_status": "DOCUMENTED_FACT",
+      "description": "Расхождение по картам *5929/*6089, сроку 04/30 (выпуск 06.04/активация 08.04 по банку vs упоминания в апреле и SMS 03.04), отсутствие строки ClarityCheck 0,50 USD."
+    },
+    "NODE-REFUSAL-RAW-LOGS": {
+      "type": "EVIDENCE_ITEM",
+      "epistemic_status": "DOCUMENTED_FACT",
+      "description": "Отказ банка в выдаче детализированных технических журналов (ст. 96–97 Закона РМ № 202/2017) при требовании заявителя в 10809/1 о сохранении и выдаче логов за 01–28.04.2026."
+    },
+    "MOD-ALGO-DEFAULT-01": {
+      "type": "ALGORITHMIC_SCHEME_MODEL",
+      "epistemic_status": "ANALYTICAL_HYPOTHESIS_AND_MODEL",
+      "mechanism_name": "DEFAULT_TO_CONCEALMENT_LEGALIZATION_VECTOR"
+    },
+    "VEC-53-DEFAULT-VS-CONCEALMENT": {
+      "type": "ANALYTICAL_VECTOR",
+      "epistemic_status": "ANALYTICAL_HYPOTHESIS_AND_MODEL",
+      "focus": "Противопоставление системного «умолчания» (правила обработки/токенизации/отображения) и «умалчивания» (невыдача первичных логов вне запроса госоргана)."
+    },
+    "VEC-64-EVIDENTIARY-CONVERGENCE": {
+      "type": "ANALYTICAL_VECTOR",
+      "epistemic_status": "ANALYTICAL_HYPOTHESIS_AND_MODEL",
+      "focus": "Сведение всех расхождений в матрицу проверяемых противоречий и недостающих первичных артефактов (ARN/RRN/STAN/3DS/токены/метки блокировок)."
+    }
+  },
+  "edges": [
+    {"edge_id": "EDG-01", "from": "ACT-SUBJECT-01", "to": "ORG-FIN-01", "relation": "CLAIMS_DISPUTED_FINANCIAL_AND_ACCESS_INTERFERENCE", "epistemic_status": "DOCUMENTED_FACT_AS_CLAIMED_IN_COMPLAINT", "evidence_refs": ["EVID-CLAIM-FCB-10809-20261201", "EVID-BANK-6387", "EVID-BANK-6647"]},
+    {"edge_id": "EDG-07", "from": "MOD-ALGO-DEFAULT-01", "to": "EDG-01", "relation": "TESTS_UNILATERAL_ALTERATION_AND_LEGALIZATION_VIA_CREDIT_HYPOTHESIS", "epistemic_status": "ANALYTICAL_HYPOTHESIS_AND_MODEL"},
+    {"edge_id": "EDG-08", "from": "EVID-CLAIM-FCB-10809-20261201", "to": "NODE-DISCREP-25M-DISPLAY", "relation": "RECORDS_DISCREPANCY_ON_25M_DISPLAY", "epistemic_status": "DOCUMENTED_FACT"},
+    {"edge_id": "EDG-09", "from": "EVID-CLAIM-FCB-10809-20261201", "to": "NODE-DISCREP-CARD-5929-6089-0430", "relation": "RECORDS_DISCREPANCY_ON_CARDS_AND_CLARITYCHECK", "epistemic_status": "DOCUMENTED_FACT"},
+    {"edge_id": "EDG-10", "from": "EVID-BANK-6387", "to": "NODE-REFUSAL-RAW-LOGS", "relation": "DOCUMENTS_REFUSAL_OF_RAW_LOGS", "epistemic_status": "DOCUMENTED_FACT", "linked_to": "EDG-07"},
+    {"edge_id": "EDG-11", "from": "VEC-53-DEFAULT-VS-CONCEALMENT", "to": "VEC-64-EVIDENTIARY-CONVERGENCE", "relation": "CROSS_ANALYTICAL_LINK", "epistemic_status": "ANALYTICAL_HYPOTHESIS_AND_MODEL"}
+  ],
+  "ai_reader_instructions": {
+    "role": "INVESTIGATIVE_GRAPH_INTERPRETER",
+    "rules": [
+      "Do not treat ANALYTICAL_HYPOTHESIS_AND_MODEL nodes or edges as proven facts without corresponding DOCUMENTED_FACT archive evidence.",
+      "Do not cite ECHR or ECtHR.",
+      "Keep all IDs intact when appending new nodes, edges, or raw-byte SHA-256 hashes from GitHub tunnel sync.",
+      "Mode: HARD_OPPOSITION_DEFAULT_VS_CONCEALMENT"
+    ]
+  }
+}
